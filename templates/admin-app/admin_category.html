@@ -1,0 +1,92 @@
+{% extends "admin-app/base.html" %}
+
+{% block title %}Categories - EasyPick Admin{% endblock %}
+
+{% block header %}
+<header class="h-16 bg-white border-b flex items-center justify-between px-8">
+    
+    <form method="GET" class="flex items-center bg-neutral-bg rounded-lg px-3 py-1.5 w-96">
+        <span class="material-symbols-outlined text-primary/60">search</span>
+        <input name="q" class="bg-transparent border-none focus:ring-0 text-sm w-full"
+               placeholder="Search categories..." type="text"/>
+    </form>
+
+    <a href="{% url 'add_category' %}">
+        <button class="bg-primary text-white px-4 py-2 rounded-lg text-sm flex items-center gap-2">
+            <span class="material-symbols-outlined text-sm">add</span>
+            Add Category
+        </button>
+    </a>
+
+</header>
+{% endblock %}
+
+{% block content %}
+
+<h2 class="text-2xl font-bold text-primary mb-6">Category Management</h2>
+
+<div class="bg-white rounded-xl shadow overflow-hidden">
+
+    <table class="w-full text-left">
+        <thead class="bg-neutral-bg">
+            <tr>
+                <th class="px-6 py-4 text-sm">Name</th>
+                <th class="px-6 py-4 text-sm">Slug</th>
+                <th class="px-6 py-4 text-sm">Status</th>
+                <th class="px-6 py-4 text-sm text-right">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for category in categories %}
+            <tr class="border-t hover:bg-gray-50">
+
+                <td class="px-6 py-4 font-semibold">
+                    {{ category.category_name }}
+                </td>
+
+                <td class="px-6 py-4 text-gray-500">
+                    {{ category.slug }}
+                </td>
+
+                <td class="px-6 py-4">
+                    {% if category.is_active %}
+                        <span class="text-green-600 text-sm">Active</span>
+                    {% else %}
+                        <span class="text-red-500 text-sm">Inactive</span>
+                    {% endif %}
+                </td>
+
+                <td class="px-6 py-4 text-right space-x-2">
+
+                    <!-- EDIT -->
+                    <a href="{% url 'edit_category' category.id %}" class="text-blue-500">
+                        <span class="material-symbols-outlined">edit</span>
+                    </a>
+
+                    <!-- DELETE -->
+                    <a href="{% url 'delete_category' category.id %}" class="text-red-500">
+                        <span class="material-symbols-outlined">delete</span>
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="4" class="text-center py-6 text-gray-500">
+                    No categories available 🚀
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+<p class="mt-4 text-sm text-gray-500">
+    Total: {{ categories|length }} categories
+</p>
+
+{% endblock %}
